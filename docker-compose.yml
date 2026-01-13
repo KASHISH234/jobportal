@@ -1,0 +1,17 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "5001:5000"
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo
+    ports:
+      - "27018:27017"
+
+  qa:
+    build: ./qa
+    depends_on:
+      - backend
